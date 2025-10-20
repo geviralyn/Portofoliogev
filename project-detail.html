@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Detail - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        accent: '#f093fb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+        
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slider-item {
+            min-width: 100%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            background: #f0f0f0;
+        }
+        
+        .slider-item img {
+            max-width: 100%;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slider-button:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .slider-button.prev {
+            left: 20px;
+        }
+        
+        .slider-button.next {
+            right: 20px;
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        .slider-dot:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+    <!-- Navbar -->
+    <nav class="fixed w-full top-0 z-50 backdrop-blur-lg bg-white/90 shadow-lg">
+        <div class="max-w-full mx-auto px-8 py-3">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Portfolio
+                </div>
+                <ul class="flex gap-8">
+                    <li><a href="index.html#home" class="font-medium hover:text-primary transition-colors">Home</a></li>
+                    <li><a href="index.html#about" class="font-medium hover:text-primary transition-colors">About</a></li>
+                    <li><a href="index.html#skills" class="font-medium hover:text-primary transition-colors">Skills</a></li>
+                    <li><a href="index.html#projects" class="font-medium hover:text-primary transition-colors">Projects</a></li>
+                    <li><a href="index.html#contact" class="font-medium hover:text-primary transition-colors">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Detail Section -->
+    <section class="pt-32 pb-16 px-8 min-h-screen">
+        <div class="max-w-7xl mx-auto">
+            <!-- Back Button -->
+            <div class="mb-8">
+                <a href="index.html#projects" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary rounded-full font-semibold shadow-lg hover:-translate-x-2 hover:shadow-xl transition-all duration-300">
+                    ← Back to Projects
+                </a>
+            </div>
+
+            <!-- Project Header -->
+            <div class="text-center mb-16 fade-in-up">
+                <h1 id="projectTitle" class="text-6xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Loading...</h1>
+                <p id="projectSubtitle" class="text-2xl text-gray-600 mb-6"></p>
+                <div id="projectTags" class="flex justify-center flex-wrap gap-3"></div>
+            </div>
+
+            <!-- Image Slider -->
+            <div class="mb-16 fade-in-up">
+                <div class="rounded-3xl overflow-hidden shadow-2xl slider-container relative">
+                    <div id="imageSlider" class="slider-wrapper"></div>
+                    <button class="slider-button prev" onclick="prevSlide()">‹</button>
+                    <button class="slider-button next" onclick="nextSlide()">›</button>
+                    <div id="sliderDots" class="slider-dots"></div>
+                </div>
+            </div>
+
+            <!-- Project Overview -->
+            <div class="mb-16 fade-in-up">
+                <h2 class="text-4xl font-bold mb-6 flex items-center gap-3">📋 Project Overview</h2>
+                <p id="projectOverview" class="text-gray-600 text-xl leading-relaxed text-justify"></p>
+            </div>
+
+            <!-- Project Info Grid -->
+            <div class="grid md:grid-cols-2 gap-10 mb-16 fade-in-up">
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-l-4 border-primary">
+                    <h3 class="text-xl font-bold mb-3 flex items-center gap-2">📅 Duration</h3>
+                    <p id="projectDuration" class="text-gray-600 text-lg"></p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-l-4 border-primary">
+                    <h3 class="text-xl font-bold mb-3 flex items-center gap-2">🔗 Platform</h3>
+                    <p id="projectPlatform" class="text-gray-600 text-lg"></p>
+                </div>
+            </div>
+
+
+            <!-- Project Links -->
+            <div class="flex justify-center gap-6 flex-wrap fade-in-up">
+                <a href="#" id="githubLink" class="px-10 py-4 bg-white text-primary border-2 border-primary rounded-full font-semibold text-lg shadow-lg hover:bg-primary hover:text-white hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    💻 View on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+   <!-- Footer -->
+    <footer id="contact" class="bg-gradient-to-r from-primary to-secondary text-white py-16 px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4">Let's Work Together!</h2>
+            <p class="text-xl opacity-90 mb-10">Interested in collaborating? Feel free to reach out!</p>
+            <div class="flex justify-center gap-10 mb-10">
+                <a href="#" title="Email" class="text-5xl hover:scale-125 transition-transform duration-300">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                <a href="#" title="LinkedIn" class="text-5xl hover:scale-125 transition-transform duration-300">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/geviralyn" title="GitHub" class="text-5xl hover:scale-125 transition-transform duration-300">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" title="Instagram" class="text-5xl hover:scale-125 transition-transform duration-300">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+            <p class="opacity-80">&copy; 2025 Gevira Nur Fatimah. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        var projectsData = {
+            1: {
+                title: "Website Profile",
+                subtitle: "Personal Portfolio Website",
+                tags: ["html", "css", "bootstrap"],
+                sliderImages: [
+                    "assets/kelly1.jpeg",
+                    "assets/kelly2.jpeg",
+                    "assets/kelly3.jpeg",
+                    "assets/kelly4.jpeg",
+                    "assets/kelly5.jpeg",
+                    "assets/kelly6.jpeg"
+                ],
+                overview: "A personal portfolio website showcasing experience, skills, and selected works in Web Development, Mobile Development, and Graphic Design.",
+                role: "Frontend Developer",
+                duration: "1 Bulan",
+                platform: "Web Application",
+                githubLink: "https://github.com/geviralyn/web-design-2.git"
+            },
+            2: {
+                title: "Analytics Dashboard",
+                subtitle: "Real-time Data Visualization Platform",
+                tags: ["Vue.js", "Laravel", "MySQL", "Chart.js", "WebSocket"],
+                sliderImages: [
+                    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1200&h=600&fit=crop"
+                ],
+                overview: "Dashboard analytics yang powerful untuk memvisualisasikan data bisnis secara real-time. Platform ini memungkinkan user untuk memonitor KPI, membuat custom reports, dan mendapatkan insights dari data mereka dengan visualisasi yang interaktif dan mudah dipahami.",
+                role: "Frontend Lead Developer",
+                duration: "4 Bulan",
+                platform: "Web Application",
+                challenges: "Menampilkan large dataset secara real-time tanpa mempengaruhi performa adalah challenge utama. Solusinya menggunakan data aggregation di backend, pagination, dan virtual scrolling. Untuk real-time updates, implementasi WebSocket dengan Laravel Echo dan Redis pub/sub pattern sangat membantu dalam mengurangi load ke database.",
+                githubLink: "https://github.com/yourusername/project"
+            },
+            3: {
+                title: "Mobile Banking App",
+                subtitle: "Secure & User-Friendly Banking Solution",
+                tags: ["React Native", "Firebase", "Redux", "Node.js", "Encryption"],
+                sliderImages: [
+                    "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=1200&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=600&fit=crop"
+                ],
+                overview: "Aplikasi mobile banking yang aman dan mudah digunakan, dirancang untuk memberikan pengalaman perbankan digital yang seamless. Aplikasi ini dilengkapi dengan berbagai fitur banking seperti transfer, pembayaran tagihan, investasi, dan lebih banyak lagi dengan keamanan tingkat enterprise.",
+                role: "Mobile Developer",
+                duration: "8 Bulan",
+                platform: "iOS & Android",
+                challenges: "Security adalah prioritas utama dalam project ini. Implementasi end-to-end encryption untuk semua transaksi, secure storage untuk sensitive data, dan compliance dengan regulasi perbankan menjadi challenge. Solusinya menggunakan industry-standard encryption, secure keychain storage, certificate pinning, dan regular security audits.",
+                githubLink: "https://github.com/yourusername/project"
+            }
+        };
+
+        var currentSlideIndex = 0;
+        var currentProjectImages = [];
+
+        function initSlider(images) {
+            currentProjectImages = images;
+            currentSlideIndex = 0;
+            
+            var sliderWrapper = document.getElementById('imageSlider');
+            var dotsContainer = document.getElementById('sliderDots');
+            
+            sliderWrapper.innerHTML = '';
+            dotsContainer.innerHTML = '';
+            
+            for (var i = 0; i < images.length; i++) {
+                var slideDiv = document.createElement('div');
+                slideDiv.className = 'slider-item';
+                slideDiv.innerHTML = '<img src="' + images[i] + '" alt="Screenshot ' + (i + 1) + '">';
+                sliderWrapper.appendChild(slideDiv);
+                
+                var dot = document.createElement('div');
+                dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('data-index', i);
+                dot.onclick = function() { goToSlide(parseInt(this.getAttribute('data-index'))); };
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % currentProjectImages.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + currentProjectImages.length) % currentProjectImages.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            var sliderWrapper = document.getElementById('imageSlider');
+            var dots = document.querySelectorAll('.slider-dot');
+            
+            sliderWrapper.style.transform = 'translateX(-' + (currentSlideIndex * 100) + '%)';
+            
+            for (var i = 0; i < dots.length; i++) {
+                if (i === currentSlideIndex) {
+                    dots[i].classList.add('active');
+                } else {
+                    dots[i].classList.remove('active');
+                }
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var projectId = urlParams.get('id');
+
+        if (projectId && projectsData[projectId]) {
+            var project = projectsData[projectId];
+            
+            document.title = project.title + ' - Portfolio';
+            document.getElementById('projectTitle').textContent = project.title;
+            document.getElementById('projectSubtitle').textContent = project.subtitle;
+            
+            var tagsContainer = document.getElementById('projectTags');
+            for (var i = 0; i < project.tags.length; i++) {
+                var tagEl = document.createElement('span');
+                tagEl.className = 'px-5 py-2 bg-gradient-to-r from-primary to-secondary text-white rounded-full text-base font-medium';
+                tagEl.textContent = project.tags[i];
+                tagsContainer.appendChild(tagEl);
+            }
+            
+            initSlider(project.sliderImages);
+            
+            document.getElementById('projectOverview').textContent = project.overview;
+            document.getElementById('projectDuration').textContent = project.duration;
+            document.getElementById('projectPlatform').textContent = project.platform;
+            
+            document.getElementById('githubLink').href = project.githubLink;
+            
+        } else {
+            window.location.href = 'index.html#projects';
+        }
+
+        var observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(function(el) {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
