@@ -171,19 +171,15 @@
 
             <!-- Project Overview -->
             <div class="mb-16 fade-in-up">
-                <h2 class="text-4xl font-bold mb-6 flex items-center gap-3">📋 Project Overview</h2>
+                <h2 class="text-4xl font-bold mb-6 flex items-center gap-3">Project Overview</h2>
                 <p id="projectOverview" class="text-gray-600 text-xl leading-relaxed text-justify"></p>
             </div>
 
             <!-- Project Info Grid -->
-            <div class="grid md:grid-cols-2 gap-10 mb-16 fade-in-up">
+            <div class=" text-center mb-16 fade-in-up">
                 <div class="bg-white p-8 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-l-4 border-primary">
-                    <h3 class="text-xl font-bold mb-3 flex items-center gap-2">📅 Duration</h3>
+                    <h3 class="text-xl font-bold mb-3 gap-2 text-center">Duration</h3>
                     <p id="projectDuration" class="text-gray-600 text-lg"></p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-l-4 border-primary">
-                    <h3 class="text-xl font-bold mb-3 flex items-center gap-2">🔗 Platform</h3>
-                    <p id="projectPlatform" class="text-gray-600 text-lg"></p>
                 </div>
             </div>
 
@@ -191,7 +187,7 @@
             <!-- Project Links -->
             <div class="flex justify-center gap-6 flex-wrap fade-in-up">
                 <a href="#" id="githubLink" class="px-10 py-4 bg-white text-primary border-2 border-primary rounded-full font-semibold text-lg shadow-lg hover:bg-primary hover:text-white hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-                    💻 View on GitHub
+                    View on GitHub
                 </a>
             </div>
         </div>
@@ -237,41 +233,84 @@
                 overview: "A personal portfolio website showcasing experience, skills, and selected works in Web Development, Mobile Development, and Graphic Design.",
                 role: "Frontend Developer",
                 duration: "1 Bulan",
-                platform: "Web Application",
                 githubLink: "https://github.com/geviralyn/web-design-2.git"
             },
             2: {
-                title: "Analytics Dashboard",
-                subtitle: "Real-time Data Visualization Platform",
-                tags: ["Vue.js", "Laravel", "MySQL", "Chart.js", "WebSocket"],
+                title: "Login Page",
+                subtitle: "User Authentication Interface",
+                tags: ["Html", "CSS", "Bootstrap", "PHP", "MySQL"],
                 sliderImages: [
-                    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop",
-                    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=600&fit=crop",
-                    "https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1200&h=600&fit=crop"
+                    "assets/Login.png"
                 ],
-                overview: "Dashboard analytics yang powerful untuk memvisualisasikan data bisnis secara real-time. Platform ini memungkinkan user untuk memonitor KPI, membuat custom reports, dan mendapatkan insights dari data mereka dengan visualisasi yang interaktif dan mudah dipahami.",
-                role: "Frontend Lead Developer",
-                duration: "4 Bulan",
-                platform: "Web Application",
-                challenges: "Menampilkan large dataset secara real-time tanpa mempengaruhi performa adalah challenge utama. Solusinya menggunakan data aggregation di backend, pagination, dan virtual scrolling. Untuk real-time updates, implementasi WebSocket dengan Laravel Echo dan Redis pub/sub pattern sangat membantu dalam mengurangi load ke database.",
+                overview: "A modern and responsive login page built with HTML, CSS, and Bootstrap, featuring Google login, “Remember Me,” and “Forgot Password” options.",
+                role: "Frontend & Backend Developer",
+                duration: "1 Bulan",
                 githubLink: "https://github.com/yourusername/project"
             },
             3: {
-                title: "Mobile Banking App",
-                subtitle: "Secure & User-Friendly Banking Solution",
-                tags: ["React Native", "Firebase", "Redux", "Node.js", "Encryption"],
+                title: "Hotel Website",
+                subtitle: "Hotel Information and Reservation Website",
+                tags: ["Laravel", "Html", "CSS", "Tailwind", "MySQL"],
                 sliderImages: [
-                    "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&h=600&fit=crop",
-                    "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=1200&h=600&fit=crop",
-                    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=600&fit=crop"
+                    "assets/hotel1.png",
+                    "assets/hotel2.png",
+                    "assets/hotel3.png",
+                    "assets/hotel4.png",
+                    "assets/hotel5.png",
+                    "assets/hotel6.png"
                 ],
-                overview: "Aplikasi mobile banking yang aman dan mudah digunakan, dirancang untuk memberikan pengalaman perbankan digital yang seamless. Aplikasi ini dilengkapi dengan berbagai fitur banking seperti transfer, pembayaran tagihan, investasi, dan lebih banyak lagi dengan keamanan tingkat enterprise.",
-                role: "Mobile Developer",
-                duration: "8 Bulan",
-                platform: "iOS & Android",
-                challenges: "Security adalah prioritas utama dalam project ini. Implementasi end-to-end encryption untuk semua transaksi, secure storage untuk sensitive data, dan compliance dengan regulasi perbankan menjadi challenge. Solusinya menggunakan industry-standard encryption, secure keychain storage, certificate pinning, dan regular security audits.",
-                githubLink: "https://github.com/yourusername/project"
-            }
+                overview: "Expro Hotel is a website designed using HTML, CSS, and Bootstrap to showcase hotel information, room types, and available facilities. It features a modern, responsive, and user-friendly design for an optimal browsing experience.",
+                role: "Web Developer",
+                duration: "2 Bulan",
+                githubLink: "https://github.com/geviralyn/Reserv_Hotel_Web"
+            },
+            4: {
+                title: "Foodie Website",
+                subtitle: "Online Food Ordering Website",
+                tags: ["Html", "CSS", "Bootstrap"],
+                sliderImages: [
+                    "assets/foodie1.png",
+                    "assets/foodie2.png",
+                    "assets/foodie3.png",
+                    "assets/foodie4.png",
+                    "assets/foodie5.png",
+                    "assets/foodie6.png"
+                ],
+                overview: "Foodie is a website built using HTML, CSS, and Bootstrap to showcase online food ordering services. It features a modern, responsive design that allows users to easily browse menus, place orders, and access delivery information.",
+                role: "Web Developer",
+                duration: "2 Bulan",
+                githubLink: "https://github.com/geviralyn/foodie_web"
+            },
+            5: {
+                title: "School Community Complaint Service Website",
+                subtitle: "A Modern Website for Managing and Showcasing Complaint Services",
+                tags: ["Laravel","Html", "CSS", "Flowbite", "MySQL"],
+                sliderImages: [
+                    "assets/siswas1.png",
+                    "assets/siswas2.png",
+                    "assets/siswas3.png",
+                    "assets/siswas4.png",
+                ],
+                overview: "This website is designed to provide an intuitive and informative platform for managing community complaint services within schools. It features a clean layout, responsive design, and easy navigation to ensure users can access information, submit reports, and track updates seamlessly. Built with modern web technologies, it delivers both functionality and a professional user experience.",
+                role: "Web Developer",
+                duration: "1 Bulan",
+                githubLink: "https://github.com/geviralyn/SCCSWEB.git"
+            },
+            6: {
+                title: "School e-Library System",
+                subtitle: "A Practical, Fast, and Integrated Book Management Platform",
+                tags: ["Laravel","PHP","Html", "CSS", "Flowbite", "MySQL"],
+                sliderImages: [
+                    "assets/library1.png",
+                    "assets/library2.png",
+                    "assets/library3.png",
+                    "assets/library4.png",
+                ],
+                overview: "The School e-Library is a web-based system designed to digitize library management processes. Through this platform, students and teachers can easily search for, read, and borrow books online. Administrators can also monitor the number of borrowed, returned, and damaged books via an interactive and informative dashboard. With a modern interface and integrated features, this website offers a more practical and enjoyable reading experience within the school environment.",
+                role: "Web Developer",
+                duration: "1 Bulan",
+                githubLink: "https://github.com/geviralyn/Library-Management.git"
+            },
         };
 
         var currentSlideIndex = 0;
@@ -358,7 +397,6 @@
             
             document.getElementById('projectOverview').textContent = project.overview;
             document.getElementById('projectDuration').textContent = project.duration;
-            document.getElementById('projectPlatform').textContent = project.platform;
             
             document.getElementById('githubLink').href = project.githubLink;
             
